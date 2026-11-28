@@ -18,6 +18,14 @@ Detects AWS keys, GitHub tokens, OpenAI-style `sk-` keys, Slack tokens, Google A
 
 It is a regex scanner: it will miss some secrets and flag some false positives. If a real secret was ever committed, rotate it.
 
+## Install
+
+```
+pip install episodely-leakcheck
+```
+
+Or copy `leakcheck.py` into your project, it has no dependencies.
+
 ## Test
 
 ```
