@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "episodely-leakcheck"
+version = "0.1.0"
+description = "Scan a folder for leaked API keys and secrets before you push."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.8"
+authors = [{ name = "episodely" }]
+classifiers = [
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Operating System :: OS Independent",
+]
+
+[project.urls]
+Homepage = "https://github.com/episodely/leakcheck"
+Issues = "https://github.com/episodely/leakcheck/issues"
+
+[project.scripts]
+leakcheck = "leakcheck:main"
+
+[tool.setuptools]
+py-modules = ["leakcheck"]
