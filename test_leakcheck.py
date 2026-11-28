@@ -13,3 +13,10 @@ def test_walk(tmp_path):
     (tmp_path / "a.env").write_text('API_KEY="abcdefgh12345678"')
     (tmp_path / ".git").mkdir(); (tmp_path / ".git" / "x").write_text('API_KEY="abcdefgh12345678"')
     assert len(scan_path(str(tmp_path))) == 1
+
+# regression tests: review findings
+def test_github_fine_grained(): assert "github-fine-grained" in kinds('t = "github_pat_11ABCDEFG0' + 'a' * 60 + '"')
+def test_unquoted_env(): assert "generic-secret" in kinds("API_KEY=abcdefgh12345678")
+def test_unquoted_password(): assert "generic-secret" in kinds("password = hunter2hunter2")
+def test_reference_not_flagged(): assert "generic-secret" not in kinds("password = settings.password")
+def test_placeholder_not_flagged(): assert "generic-secret" not in kinds('api_key = "your-api-key-here"')
